@@ -204,7 +204,7 @@ export default function SubcategoryPageClient({
               filteredProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="group relative flex h-[380px] flex-col justify-between overflow-hidden hover:-translate-y-1 hover:shadow-xl"
+                  className="group relative flex h-[380px] flex-col justify-between overflow-hidden"
                 >
                   <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-6"
                   >
