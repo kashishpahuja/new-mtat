@@ -80,9 +80,6 @@ function useElementWidth(ref) {
   return width;
 }
 
-
-
-
   // eslint-disable-next-line @next/next/no-async-client-component
   export default function BrandPageClient({ brand }) {
   if (!brand) return null;

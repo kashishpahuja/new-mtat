@@ -204,7 +204,7 @@ export default function SubcategoryPageClient({
               filteredProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="group relative flex h-[380px] flex-col justify-between overflow-hidden bg-slate-900 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group relative flex h-[380px] flex-col justify-between overflow-hidden hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-6"
                   >
@@ -213,7 +213,7 @@ export default function SubcategoryPageClient({
                         src={product.image}
                         alt={product.title}
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-contain"
                       />
                     )}
 
