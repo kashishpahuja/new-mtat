@@ -202,47 +202,37 @@ export default function SubcategoryPageClient({
           >
             {filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
-                <div
-                  key={product.id}
-                  className="group relative flex h-[380px] flex-col justify-between overflow-hidden"
-                >
-                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-6"
-                  >
-                    {product.image && (
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-contain"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
+              <div
+  key={product.id}
+  className="group flex h-[380px] flex-col overflow-hidden"
+>
+  {/* Product Image */}
+  <div className="relative flex h-[260px] w-full items-center justify-center overflow-hidden bg-white p-5">
+    {product.image && (
+      <img
+        src={product.image}
+        alt={product.title}
+        loading="lazy"
+        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+      />
+    )}
+  </div>
 
-                    <div className="relative z-10 flex items-start justify-between">
-                      <span className="rounded bg-black/60 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md">
-                        {product.category}
-                      </span>
+  {/* Product Details */}
+  <div className="flex flex-1 flex-col justify-center bg-white px-5 py-4">
+    <span className="mb-2 w-fit rounded bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-600">
+      {product.category}
+    </span>
 
-                      {/* <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition group-hover:bg-[#004DA3]">
-                        <ArrowUpRight />
-                      </span> */}
-                    </div>
+    <h3 className="text-xl font-medium text-gray-900">
+      {product.title}
+    </h3>
 
-                    <div className="relative z-10 pt-10">
-                      <h3 className="text-xl font-medium text-white">
-                        {product.title}
-                      </h3>
-
-                      <p className="mt-1 line-clamp-2 text-xs text-slate-300">
-                        {product.desc}
-                      </p>
-
-                      {/* <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white underline underline-offset-4">
-                        View Details
-                      </div> */}
-                    </div>
-                  </div>
-                </div>
+    <p className="mt-1 line-clamp-2 text-xs text-gray-500">
+      {product.desc}
+    </p>
+  </div>
+</div>
               ))
             ) : (
               <div className="col-span-full py-20 text-center">
