@@ -216,8 +216,7 @@ export default function SubcategoryPageClient({
                         className="absolute inset-0 h-full w-full object-contain"
                       />
                     )}
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-slate-950/20" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
 
                     <div className="relative z-10 flex items-start justify-between">
                       <span className="rounded bg-black/60 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md">
