@@ -1,5 +1,4 @@
 "use client";
-
 import { usePathname } from "next/navigation";
 import Navbar from "./Header";
 import Footer from "./Footer";

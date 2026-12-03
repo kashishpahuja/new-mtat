@@ -42,6 +42,8 @@ const menu = [
           { label: "About Us", href: "/admin/content/about" },
           { label: "Contact Page", href: "/admin/content/contact" },
           { label: "Our Presence", href: "/admin/content/presence" },
+          { label: "Footer Settings", href: "/admin/content/footer" },
+          { label: "Legal Pages", href: "/admin/content/legal-pages" },
         ],
       },
     ],
@@ -70,7 +72,7 @@ export default function AdminLayout({ children }) {
 
   function renderMenu() {
     return menu.map((group) => (
-      <div key={group.label} className="mb-7">
+      <div key={group.label} className="mb-5">
         <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.2em] text-slate-500">
           {group.label}
         </p>

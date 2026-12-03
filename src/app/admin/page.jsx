@@ -42,6 +42,19 @@ const quickLinks = [
     href: "/admin/content",
     icon: "▤",
   },
+  {
+  title: "Legal Pages",
+  description: "Manage Terms & Conditions, Privacy Policy, Disclaimer and other pages.",
+  href: "/admin/content/legal-pages",
+  icon: "§",
+},
+{
+  title: "Footer Settings",
+  description:
+    "Update footer logo, description, navigation links, contact details and social media.",
+  href: "/admin/content/footer",
+  icon: "▤",
+},
 ];
 
 const statConfig = [
