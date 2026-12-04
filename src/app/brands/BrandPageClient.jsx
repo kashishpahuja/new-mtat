@@ -304,7 +304,7 @@ const categories = (brand.categories || []).map((category) => ({
                     src={category.image}
                     alt={category.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110 group-hover:opacity-90"
+                    className="h-full w-full object-contain transition duration-700 group-hover:scale-110 group-hover:opacity-90"
                   />
                   <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-slate-950/90" />
                   <span className="absolute right-5 top-5 rounded-sm bg-orange-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white shadow">
