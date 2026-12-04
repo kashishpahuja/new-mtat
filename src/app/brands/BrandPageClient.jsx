@@ -304,7 +304,7 @@ const categories = (brand.categories || []).map((category) => ({
                     src={category.image}
                     alt={category.title}
                     loading="lazy"
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-contain "
                   />
                   <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-slate-950/90" />
                   <span className="absolute right-5 top-5 rounded-sm bg-orange-600/80 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow">
@@ -320,7 +320,7 @@ const categories = (brand.categories || []).map((category) => ({
                   </p>
                   <div className="flex items-center justify-between border-t border-slate-200 pt-6">
                     <span className="text-sm font-semibold text-[#004DA3]">Explore Category</span>
-                    <FaArrowRight className="h-5 w-5 text-[#004DA3] transition-transform duration-300 group-hover:translate-x-1.5" />
+                    <FaArrowRight className="h-5 w-5 text-[#004DA3] " />
                   </div>
                 </div>
               </Link>
