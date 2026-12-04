@@ -22,26 +22,70 @@ const ARRAY_TEMPLATES = {
     href: "",
     buttonText: "",
   },
+
+  testimonials: {
+    name: "",
+    role: "",
+    content: "",
+    rating: 5,
+    image: "",
+    machine: "",
+  },
+
   partners: {
     name: "",
     logo: "",
   },
+
   strengths: {
     number: "",
     title: "",
     description: "",
     icon: "",
   },
+
   leftImages: {
     image: "",
     alt: "",
   },
+
   rightImages: {
     image: "",
     alt: "",
   },
+
   description: "",
 };
+
+
+// const ARRAY_TEMPLATES = {
+//   items: {
+//     title: "",
+//     description: "",
+//     image: "",
+//     href: "",
+//     buttonText: "",
+//   },
+//   partners: {
+//     name: "",
+//     logo: "",
+//   },
+//   strengths: {
+//     number: "",
+//     title: "",
+//     description: "",
+//     icon: "",
+//   },
+//   leftImages: {
+//     image: "",
+//     alt: "",
+//   },
+//   rightImages: {
+//     image: "",
+//     alt: "",
+//   },
+//   description: "",
+// };
 
 const labelize = (key) =>
   key
@@ -71,13 +115,25 @@ function getPathKey(path) {
   return path.join(".");
 }
 
-function getArrayTemplate(key, currentValue) {
+
+function getArrayTemplate(key, currentValue, path = []) {
+  // Testimonials
+  if (
+    key === "items" &&
+    path[0] === "testimonialsSection"
+  ) {
+    return clone(ARRAY_TEMPLATES.testimonials);
+  }
+
   if (currentValue.length > 0) {
     const first = currentValue[0];
 
     if (first && typeof first === "object") {
       return Object.fromEntries(
-        Object.keys(first).map((field) => [field, ""])
+        Object.keys(first).map((field) => [
+          field,
+          field === "rating" ? 5 : "",
+        ])
       );
     }
 
@@ -86,6 +142,22 @@ function getArrayTemplate(key, currentValue) {
 
   return clone(ARRAY_TEMPLATES[key] || "");
 }
+
+// function getArrayTemplate(key, currentValue) {
+//   if (currentValue.length > 0) {
+//     const first = currentValue[0];
+
+//     if (first && typeof first === "object") {
+//       return Object.fromEntries(
+//         Object.keys(first).map((field) => [field, ""])
+//       );
+//     }
+
+//     return "";
+//   }
+
+//   return clone(ARRAY_TEMPLATES[key] || "");
+// }
 
 function isImageField(key) {
   return /image|logo|poster/i.test(key);
@@ -216,7 +288,8 @@ function FieldEditor({
             type="button"
             disabled={disabled}
             onClick={() => {
-              const newItem = getArrayTemplate(name, value);
+              // const newItem = getArrayTemplate(name, value);
+              const newItem = getArrayTemplate(name, value, path);
               const nextValue = [...value, newItem];
 
               const newItemPath = [...path, value.length];

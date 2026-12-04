@@ -9,11 +9,9 @@ const API_URL =
 export default function LegalPage() {
   const params = useParams();
   const slug = params.slug;
-
   const [page, setPage] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   useEffect(() => {
     if (!slug) return;
 
@@ -94,9 +92,6 @@ export default function LegalPage() {
     <div className="mt-5 h-1 w-16 rounded-full bg-[#467B23]" />
   </div>
 </section>
-
-
-
       {/* Page Content */}
       <section className="px-5 py-14 sm:py-20">
         <div className="mx-auto max-w-4xl">
