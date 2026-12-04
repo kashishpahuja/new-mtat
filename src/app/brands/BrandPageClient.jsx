@@ -297,17 +297,17 @@ const categories = (brand.categories || []).map((category) => ({
               <Link
                 key={category.slug}
                 href={category.href}
-                className="group flex flex-col overflow-hidden bg-white shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                className="group flex flex-col overflow-hidden bg-white shadow-lg"
               >
                 <div className="relative h-72 overflow-hidden p-2 ">
                   <img
                     src={category.image}
                     alt={category.title}
                     loading="lazy"
-                    className="h-full w-full object-contain transition duration-700 group-hover:scale-110 group-hover:opacity-90"
+                    className="h-full w-full object-contain"
                   />
                   <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-slate-950/90" />
-                  <span className="absolute right-5 top-5 rounded-sm bg-orange-600 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white shadow">
+                  <span className="absolute right-5 top-5 rounded-sm bg-orange-600/80 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow">
                     {category.countLabel || "Solutions"}
                   </span>
                   <h3 className="absolute bottom-6 left-7 right-7 text-2xl font-medium tracking-tight text-white">
