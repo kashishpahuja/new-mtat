@@ -495,7 +495,7 @@ export default function OurPresencePage() {
 
               <h1
                 data-hero-content
-                className="mt-6 text-5xl font-medium tracking-tight sm:text-4xl lg:text-5xl"
+                className="mt-6 text-4xl font-medium tracking-tight sm:text-4xl lg:text-5xl"
               >
               
                 {/* Our Presence */}

@@ -299,7 +299,7 @@ const categories = (brand.categories || []).map((category) => ({
                 href={category.href}
                 className="group flex flex-col overflow-hidden bg-white shadow-lg"
               >
-                <div className="relative h-72 overflow-hidden p-2 ">
+                <div className="relative h-72 overflow-hidden">
                   <img
                     src={category.image}
                     alt={category.title}
