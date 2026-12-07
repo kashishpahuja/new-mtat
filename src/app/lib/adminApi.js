@@ -1,7 +1,7 @@
 
 const API =
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8002/api";
+  "https://api.mtaindia.in/api";
 
 export function getAdminToken() {
   if (typeof window === "undefined") return null;
