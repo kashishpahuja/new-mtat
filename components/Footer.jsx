@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -9,6 +10,8 @@ import {
   FaYoutube,
   FaPhoneAlt,
   FaEnvelope,
+  FaMapMarkerAlt,
+  FaFax,
 } from "react-icons/fa";
 
 const API_URL =
@@ -28,6 +31,40 @@ const socialHover = {
   youtube: "hover:text-red-600",
 };
 
+const defaultFooter = {
+  logo: "/Images/logo.webp",
+  description:
+    "One Stop Solution Providers. Advanced CNC machinery, automated tooling solutions, and precision manufacturing for global industries.",
+  address: "",
+  quickLinksTitle: "Quick Links",
+  quickLinks: [
+    { label: "Home", href: "/" },
+    { label: "Our Presence", href: "/our-presence" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+  contactTitle: "Contact Us",
+  emailAddresses: [
+    { label: "Email", email: "info@mtaindia.in", enabled: true },
+  ],
+  phoneNumbers: [
+    { label: "Office", number: "0160-4624748", enabled: true },
+    { label: "Office", number: "0160-4635748", enabled: true },
+  ],
+  fax: "0160-4634748",
+  faxLabel: "Fax",
+  socialTitle: "Follow Us",
+  socialLinks: [],
+  legalTitle: "Legal Information",
+  copyrightText:
+    "MTAT Technologies Private Limited. All Rights Reserved.",
+  showCopyright: true,
+  showCredit: true,
+  creditLabel: "Designed & Developed by",
+  creditName: "Digital Paaji",
+  creditUrl: "https://digitalpaaji.com",
+};
+
 export default function Footer() {
   const [footer, setFooter] = useState(null);
   const [legalPages, setLegalPages] = useState([]);
@@ -42,18 +79,23 @@ export default function Footer() {
           fetch(`${API_URL}/legal-pages`, { cache: "no-store" }),
         ]);
 
-        if (!footerResponse.ok) {
-          throw new Error("Unable to load footer settings");
+        let footerData = {};
+        let legalData = { pages: [] };
+
+        if (footerResponse.ok) {
+          const responseData = await footerResponse.json();
+          footerData = responseData?.footer || {};
         }
 
-        const footerData = await footerResponse.json();
-        const legalData = legalResponse.ok
-          ? await legalResponse.json()
-          : { pages: [] };
+        if (legalResponse.ok) {
+          legalData = await legalResponse.json();
+        }
 
         if (active) {
-          setFooter(footerData.footer);
-          setLegalPages(legalData.pages || []);
+          setFooter(footerData);
+          setLegalPages(
+            Array.isArray(legalData?.pages) ? legalData.pages : []
+          );
         }
       } catch (error) {
         console.error("Footer loading error:", error);
@@ -67,45 +109,97 @@ export default function Footer() {
     };
   }, []);
 
-  if (!footer) return null;
+  // Merge API settings with fallback values
+  const footerData = {
+    ...defaultFooter,
+    ...(footer || {}),
+  };
+
+  const emails = (Array.isArray(footerData.emailAddresses)
+    ? footerData.emailAddresses
+    : []
+  ).filter((item) => item?.enabled !== false && item?.email);
+
+  const phones = (Array.isArray(footerData.phoneNumbers)
+    ? footerData.phoneNumbers
+    : []
+  ).filter((item) => {
+    if (typeof item === "string") return item.trim();
+    return item?.enabled !== false && item?.number;
+  });
+
+  const quickLinks = (Array.isArray(footerData.quickLinks)
+    ? footerData.quickLinks
+    : []
+  ).filter(
+    (item) => item?.enabled !== false && item?.label && item?.href
+  );
+
+  const socials = (Array.isArray(footerData.socialLinks)
+    ? footerData.socialLinks
+    : []
+  ).filter((item) => item?.enabled && item?.url);
 
   return (
     <footer className="border-t border-slate-300 bg-slate-100 px-4 py-10 sm:px-6 md:px-12 lg:px-24 xl:px-40">
-      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16">
-        {/* Column 1: Logo & Description */}
+      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-12">
+
+        {/* BRAND INFORMATION */}
         <div className="flex flex-col items-start gap-4">
           <Link href="/">
             <img
-              src={footer.logo || "/Images/logo.webp"}
+              src={footerData.logo || "/Images/logo.webp"}
               alt="MTAT Technologies Logo"
               className="h-12 w-auto object-contain"
             />
           </Link>
 
-          <p className="max-w-md whitespace-pre-line text-sm leading-7 text-slate-600">
-            {footer.description}
-          </p>
+          {footerData.description && (
+            <p className="max-w-md whitespace-pre-line text-sm leading-7 text-slate-600">
+              {footerData.description}
+            </p>
+          )}
+
+          {footerData.address && (
+            <div className="flex items-start gap-3 text-sm leading-6 text-slate-600">
+              <FaMapMarkerAlt className="mt-1 shrink-0 text-[#467B23]" />
+              <p className="whitespace-pre-line">
+                {footerData.address}
+              </p>
+            </div>
+          )}
         </div>
 
-        {/* Column 2: Quick Links & Legal Pages */}
-        <div className="grid grid-cols-2 gap-x-10 gap-y-8 text-sm text-slate-700">
-          <nav className="flex flex-col gap-4">
-            {footer.quickLinks?.map((link, index) => (
-              <Link
-                key={link._id || `${link.href}-${index}`}
-                href={link.href || "/"}
-                className="transition-colors hover:text-[#467B23]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+        {/* QUICK LINKS AND LEGAL */}
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 text-sm text-slate-700">
 
-          {legalPages.length > 0 && (
-            <nav className="flex flex-col gap-4">
-              <p className="font-semibold text-[#01193B]">
-                Legal Information
-              </p>
+          {quickLinks.length > 0 && (
+            <nav className="flex flex-col items-start gap-4">
+              {footerData.quickLinksTitle && (
+                <h3 className="font-semibold text-[#01193B]">
+                  {footerData.quickLinksTitle}
+                </h3>
+              )}
+
+              {quickLinks.map((link, index) => (
+                <Link
+                  key={link._id || index}
+                  href={link.href}
+                  className="transition-colors hover:text-[#467B23]"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
+          {/* {legalPages.length > 0 && (
+            <nav className="flex flex-col items-start gap-4">
+              {footerData.legalTitle && (
+                <h3 className="font-semibold text-[#01193B]">
+                  {footerData.legalTitle}
+                </h3>
+              )}
 
               {legalPages.map((page) => (
                 <Link
@@ -117,256 +211,172 @@ export default function Footer() {
                 </Link>
               ))}
             </nav>
-          )}
+          )} */}
         </div>
 
-        {/* Column 3: Contact & Social Links */}
+        {/* CONTACT AND SOCIAL */}
         <div className="flex flex-col items-start gap-5 text-sm text-slate-700">
-          {footer.email && (
-            <a
-              href={`mailto:${footer.email}`}
-              className="flex items-center gap-2 transition-colors hover:text-[#004DA3]"
-            >
-              <FaEnvelope className="shrink-0 text-[#004DA3]" />
-              {footer.email}
-            </a>
-          )}
 
-          {(footer.phoneNumbers?.length > 0 || footer.fax) && (
-            <div className="flex items-start gap-2">
-              <FaPhoneAlt className="mt-1 shrink-0 text-[#004DA3]" />
+          {(emails.length > 0 ||
+            phones.length > 0 ||
+            footerData.fax) && (
+            <div className="flex flex-col gap-5">
 
-              <div>
-                {footer.phoneNumbers?.map((phone, index) => (
-                  <React.Fragment key={`${phone}-${index}`}>
-                    <a
-                      href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                      className="transition-colors hover:text-[#004DA3]"
-                    >
-                      {phone}
-                    </a>
-                    {index !== footer.phoneNumbers.length - 1 && <br />}
-                  </React.Fragment>
-                ))}
+              {footerData.contactTitle && (
+                <h3 className="font-semibold text-[#01193B]">
+                  {footerData.contactTitle}
+                </h3>
+              )}
 
-                {footer.fax && (
-                  <p className="mt-1 text-xs text-slate-500">
-                    Fax: {footer.fax}
-                  </p>
-                )}
-              </div>
+         {/* EMAILS */}
+{emails.length > 0 && (
+  <div className="flex items-start gap-3">
+    <FaEnvelope className="mt-1 shrink-0 text-[#004DA3]" />
+
+    <div className="flex flex-col gap-2">
+      {emails[0].label && (
+        <span className="text-xs font-semibold text-slate-500">
+          {emails[0].label}
+        </span>
+      )}
+
+      {emails.map((item, index) => (
+        <a
+          key={item._id || index}
+          href={`mailto:${item.email}`}
+          className="break-all transition-colors hover:text-[#004DA3]"
+        >
+          {item.email}
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+ {/* PHONE NUMBERS */}
+{phones.length > 0 && (
+  <div className="flex items-start gap-3">
+    <FaPhoneAlt className="mt-1 shrink-0 text-[#004DA3]" />
+
+    <div className="flex flex-col gap-2">
+      {typeof phones[0] !== "string" && phones[0].label && (
+        <span className="text-xs font-semibold text-slate-500">
+          {phones[0].label}
+        </span>
+      )}
+
+      {phones.map((item, index) => {
+        const number =
+          typeof item === "string" ? item : item.number;
+
+        return (
+          <a
+            key={item._id || index}
+            href={`tel:${number.replace(/[^\d+]/g, "")}`}
+            className="transition-colors hover:text-[#004DA3]"
+          >
+            {number}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+              {/* FAX */}
+              {footerData.fax && (
+                <div className="flex items-start gap-3">
+                  <FaFax className="mt-1 shrink-0 text-[#004DA3]" />
+
+                  <div>
+                    {footerData.faxLabel && (
+                      <span className="mr-2 text-xs font-semibold text-slate-500">
+                        {footerData.faxLabel}:
+                      </span>
+                    )}
+
+                    <span>{footerData.fax}</span>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* Social Media */}
-          <div className="mt-2 flex items-center gap-4">
-            {footer.socialLinks
-              ?.filter((social) => social.enabled && social.url)
-              .map((social) => {
-                const Icon = socialIcons[social.platform];
+          {/* SOCIAL MEDIA */}
+          {socials.length > 0 && (
+            <div className="mt-2">
+              {footerData.socialTitle && (
+                <h3 className="mb-4 font-semibold text-[#01193B]">
+                  {footerData.socialTitle}
+                </h3>
+              )}
 
-                if (!Icon) return null;
+              <div className="flex flex-wrap items-center gap-4">
+                {socials.map((social, index) => {
+                  const Icon = socialIcons[social.platform];
 
-                return (
-                  <a
-                    key={social._id || social.platform}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.platform}
-                    className={`text-slate-500 transition-colors ${
-                      socialHover[social.platform] || "hover:text-[#467B23]"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </a>
-                );
-              })}
-          </div>
+                  if (!Icon) return null;
+
+                  return (
+                    <a
+                      key={social._id || index}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label || social.platform}
+                      title={social.label || social.platform}
+                      className={`text-slate-500 transition-colors ${
+                        socialHover[social.platform] ||
+                        "hover:text-[#467B23]"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="mt-12 border-t border-slate-300 pt-8 text-center text-xs font-medium text-slate-500">
-        <p className="text-[#467B23]">
-          &copy; {new Date().getFullYear()} {footer.copyrightText}
-        </p>
+      {/* BOTTOM BAR */}
+      {(footerData.showCopyright !== false ||
+        footerData.showCredit !== false) && (
+        <div className="mt-12 border-t border-slate-300 pt-8 text-center text-xs font-medium text-slate-500">
 
-        {footer.creditName && (
-          <p className="mt-3">
-            {footer.creditLabel || "Designed & Developed by"}{" "}
-            <a
-              href={footer.creditUrl || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#467B23] transition-colors hover:text-[#004DA3] hover:underline"
-            >
-              {footer.creditName}
-            </a>
-          </p>
-        )}
-      </div>
+          {footerData.showCopyright !== false &&
+            footerData.copyrightText && (
+              <p className="text-[#467B23]">
+                &copy; {new Date().getFullYear()}{" "}
+                {footerData.copyrightText}
+              </p>
+            )}
+
+          {footerData.showCredit !== false &&
+            footerData.creditName && (
+              <p className="mt-3">
+                {footerData.creditLabel ||
+                  "Designed & Developed by"}{" "}
+
+                {footerData.creditUrl ? (
+                  <a
+                    href={footerData.creditUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#467B23] transition-colors hover:text-[#004DA3] hover:underline"
+                  >
+                    {footerData.creditName}
+                  </a>
+                ) : (
+                  <span className="font-semibold text-[#467B23]">
+                    {footerData.creditName}
+                  </span>
+                )}
+              </p>
+            )}
+        </div>
+      )}
     </footer>
   );
 }
-
-
-
-
-
-// import React from "react";
-// import Link from "next/link";
-// import {
-//   FaFacebookF,
-//   FaInstagram,
-//   FaLinkedinIn,
-//   FaYoutube,
-//   FaPhoneAlt,
-//   FaEnvelope,
-// } from "react-icons/fa";
-
-// const Footer = () => (
-//   <footer className="border-t border-slate-300 bg-slate-100 px-4 py-10 sm:px-6 md:px-12 lg:px-24 xl:px-40">
-//     <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16">
-
-//       {/* Column 1: Logo & Description */}
-//       <div className="flex flex-col items-start gap-4">
-//         <Link href="/">
-//           <img
-//             src="/Images/logo.webp"
-//             alt="MTAT Technologies Logo"
-//             className="h-12 w-auto object-contain"
-//           />
-//         </Link>
-
-//         <p className="max-w-md text-sm leading-7 text-slate-600">
-//           One Stop Solution Providers. Advanced CNC machinery, automated
-//           tooling solutions, and precision manufacturing for global
-//           industries.
-//         </p>
-//       </div>
-
-//       {/* Column 2: Quick Links */}
-//       <nav className="grid  gap-x-12 gap-y-4 text-sm text-slate-700">
-//         {[
-//           { label: "Home", href: "/" },
-//           { label: "Our Presence", href: "/our-presence" },
-//           { label: "About", href: "/about" },
-//           { label: "Contact", href: "/contact" },
-//         ].map((link) => (
-//           <Link
-//             key={link.label}
-//             href={link.href}
-//             className="transition-colors hover:text-[#467B23]"
-//           >
-//             {link.label}
-//           </Link>
-//         ))}
-//       </nav>
-
-//       {/* Column 3: Contact & Social Links */}
-//       <div className="flex flex-col items-start gap-5 text-sm text-slate-700">
-
-//         <a
-//           href="mailto:info@mtaindia.in"
-//           className="flex items-center gap-2 transition-colors hover:text-[#004DA3]"
-//         >
-//           <FaEnvelope className="shrink-0 text-[#004DA3]" />
-//           info@mtaindia.in
-//         </a>
-
-//         <div className="flex items-start gap-2">
-//           <FaPhoneAlt className="mt-1 shrink-0 text-[#004DA3]" />
-//           <div>
-//             <a
-//               href="tel:01604624748"
-//               className="transition-colors hover:text-[#004DA3]"
-//             >
-//               0160-4624748
-//             </a>
-//             <br />
-//             <a
-//               href="tel:01604635748"
-//               className="transition-colors hover:text-[#004DA3]"
-//             >
-//               0160-4635748
-//             </a>
-//             <p className="mt-1 text-xs text-slate-500">
-//               Fax: 0160-4634748
-//             </p>
-//           </div>
-//         </div>
-
-//         {/* Social Media */}
-//         <div className="mt-2 flex items-center gap-4">
-//           <a
-//             href="https://www.facebook.com/people/MTAT-Technologies-Private-Limited/61562506565764/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             aria-label="Facebook"
-//             className="text-slate-500 transition-colors hover:text-[#1877F2]"
-//           >
-//             <FaFacebookF className="h-5 w-5" />
-//           </a>
-
-//           <a
-//             href="https://www.instagram.com/mtattpl/"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             aria-label="Instagram"
-//             className="text-slate-500 transition-colors hover:text-pink-600"
-//           >
-//             <FaInstagram className="h-5 w-5" />
-//           </a>
-
-//           <a
-//             href="https://in.linkedin.com/company/mtat-technologies-private-limited"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             aria-label="LinkedIn"
-//             className="text-slate-500 transition-colors hover:text-[#0077B5]"
-//           >
-//             <FaLinkedinIn className="h-5 w-5" />
-//           </a>
-
-//           <a
-//             href="https://www.youtube.com/@mtatpl"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             aria-label="YouTube"
-//             className="text-slate-500 transition-colors hover:text-red-600"
-//           >
-//             <FaYoutube className="h-5 w-5" />
-//           </a>
-//         </div>
-//       </div>
-//     </div>
-
-
-// {/* Bottom Bar */}
-// <div className="mt-12 border-t border-slate-300 font-medium pt-8 text-center text-xs text-slate-500">
-//   <p className="text-[#467B23] ">
-//     &copy; {new Date().getFullYear()} MTAT Technologies Private Limited.
-//     All Rights Reserved.
-//   </p>
-
- 
-//   <p className="mt-3">
-//     Designed & Developed by{" "}
-//     <a
-//       href="https://digitalpaaji.com"
-//       target="_blank"
-//       rel="noopener noreferrer"
-//       className="font-semibold text-[#467B23] transition-colors hover:text-[#004DA3] hover:underline"
-//     >
-//       Digital Paaji
-//     </a>
-//   </p>
-
-
-// </div>
-
-//   </footer>
-// );
-
-// export default Footer;
