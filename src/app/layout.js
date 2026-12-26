@@ -15,6 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata = {
   metadataBase: new URL("https://mtatindia.in"),
 
+  icons:{
+    icon:'/favicon.ico',
+    shortcut:'/favicon.ico',
+    apple: "/favicon.ico",
+  },
+  
   title: {
     default: "MTAT Technologies | Engineering Precision, Powering Progress",
     template: "%s | MTAT Technologies",
